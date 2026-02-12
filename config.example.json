@@ -1,0 +1,34 @@
+{
+  "schedule": "0 */6 * * *",
+  "notification": {
+    "dingtalk": {
+      "enabled": false,
+      "webhook": "https://oapi.dingtalk.com/robot/send?access_token=YOUR_TOKEN",
+      "secret": "YOUR_SECRET",
+      "keyword": "备份监控"
+    },
+    "wechat": {
+      "enabled": false,
+      "corpId": "YOUR_CORP_ID",
+      "agentId": "YOUR_AGENT_ID",
+      "secret": "YOUR_SECRET",
+      "toUser": "@all"
+    }
+  },
+  "log": {
+    "enabled": true,
+    "path": "./logs/backup_monitor.log",
+    "maxSize": 10,
+    "maxBackups": 5
+  },
+  "monitorDirectories": [
+    {
+      "alias": "示例目录",
+      "path": "D:\\backups\\example",
+      "monitorType": "date",
+      "daysRange": 0,
+      "minFiles": 1,
+      "enabled": true
+    }
+  ]
+}
